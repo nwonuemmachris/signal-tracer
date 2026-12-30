@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Tracer – Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="glass">
+  <h1>Signal Tracer – Admin <span id="branch" class="msg"></span></h1>
+  <button type="button" class="menu-toggle" id="menutoggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+ <nav id="nav"><a class="lefttodo lefttodo-outline" href="index.html">Viewer</a><span id="who" class="msg"></span><button class="ghost" id="logout" hidden>Sign out</button></nav>
+</header>
+<main>
+ <section id="login"><h2>Sign in</h2>
+  <p class="msg">Use the email registered for your plant branch.</p>
+  <div class="row"><label>Email<input id="email" type="email" autocomplete="username"></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+  <button id="signin">Sign in</button></div><p id="lmsg" class="msg err"></p></section>
+ <div id="app" hidden style="display:grid;gap:20px">
+  <section><h2 id="formtitle">Add a signal</h2>
+   <p class="msg">Saving an existing equipment tag + I/O number (in the same unit) replaces its route. New units, equipment and junction boxes are created automatically. A junction box has one location, so changing it updates it for every signal through that box; leave it blank to keep the existing one.</p>
+   <div class="grid">
+    <label>Unit<input id="unit" list="unitlist" placeholder="Packing plant"></label><datalist id="unitlist"></datalist>
+    <label>Equipment tag<input id="equipment_tag" placeholder="J031"></label>
+    <label>Equipment description<input id="equipment_desc"></label>
+    <label>Equipment / sensor location<input id="equipment_location" placeholder="Filler line 2, east wall, 1.5 m up"></label>
+    <label>Tag inside equipment<input id="equipment_terminal" placeholder="TB1-4"></label>
+    <label>I/O panel<input id="io_panel" placeholder="I/O Panel #1"></label>
+    <label>I/O number (PLCRef)<input id="io_number" placeholder="I0.0"></label>
+    <label>Signal code<input id="signal_code" placeholder="J031_MK"></label>
+    <label>Terminal group<input id="ter_grp"></label>
+    <label>Terminal no<input id="ter_no"></label>
+    <label>Signal type<select id="signal_type"><option>AI</option><option>AO</option><option>DI</option><option>DO</option></select></label>
+    <label>Signal description<input id="description"></label>
+   </div>
+   <h2 style="margin-top:18px">Route from I/O panel to field</h2>
+   <div id="hops"></div>
+   <div class="row"><button class="ghost" id="addhop">Add junction box</button><button id="save">Save signal</button><button class="ghost" id="cancel" hidden>Cancel edit</button><span id="smsg" class="msg"></span></div>
+  </section> 
+  <section><h2>Excel and Google Sheet</h2>
+   <p class="msg">Covers this plant branch only. Download rebuilds the workbook from the database; the branch's Google Sheet (if linked) also updates after every save or delete.</p>
+   <div class="row"><button id="export">Download Excel</button><button class="ghost" id="sheet">Sync Google Sheet now</button><span id="emsg" class="msg"></span></div>
+  </section>
+  <section class="scroll-section" ><h2>Existing signals</h2>
+   <div class="row">
+    <label>Search signal codes<input id="codeq" placeholder="e.g. J031 or PWR_ON"></label>
+    <button id="codego">Search</button><button class="ghost" id="codeclear">Show all</button>
+    <label>Filter the list below<input id="filter" placeholder="equipment, I/O number, unit, panel…"></label>
+   </div>
+   <div class="scroll"><table><thead><tr><th>Unit</th><th>Equipment</th><th>I/O number</th><th>Signal code</th><th>Tag in equipment</th><th>JBs</th><th>Last changed</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+   <p class="msg" id="lmsg2"></p></section>
+  <section class="scroll-section"><h2>Activity log</h2>
+   <div class="row"><label>Admin<input id="loguser" placeholder="email contains…"></label>
+    <label>Action<select id="logaction"><option value="">All</option><option>create</option><option>update</option><option>delete</option><option>import</option><option>export</option><option>sheet_sync</option><option>login</option></select></label>
+    <button class="ghost" id="logrefresh">Refresh</button></div>
+   <div class="scroll"><table><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Item</th><th>What changed</th></tr></thead><tbody id="log"></tbody></table></div>
+   <p class="msg" id="logmsg"></p></section>
+ 
+ </div>
+</main><script src="auth.js"></script><script src="admin.js"></script></body></html>

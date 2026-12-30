@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Tracer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="glass">
+    <h1>Signal Tracer <span id="branch" class="msg"></span></h1>
+    <button type="button" class="menu-toggle" id="menutoggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+ <nav id="nav"><a id="adminlink" class="lefttodo lefttodo-outline" href="admin.html" hidden>Admin</a><span id="who" class="msg"></span><button class="ghost" id="logout" hidden>Sign out</button></nav>
+</header>
+<main>
+ <section id="login"><h2>Sign in</h2>
+  <p class="msg">Use the email registered for your plant branch.</p>
+  <div class="row"><label>Email<input id="email" type="email" autocomplete="username"></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+  <button id="signin">Sign in</button></div><p id="lmsg" class="msg err"></p></section>
+ <div id="app" hidden style="display:grid;gap:20px">
+  <section class="scroll-section"><h2>Trace a signal</h2>
+   <div class="row">
+    <label>Unit<select id="unit"></select></label>
+    <label>Equipment tag<input id="eq" placeholder="e.g. J031" list="eqlist"></label>
+    <label>I/O number (PLCRef)<input id="io" placeholder="e.g. I0.0"></label>
+    <button id="go">Show path</button><span id="status" class="msg"></span>
+   </div>
+   <datalist id="eqlist"></datalist>
+   <div class="scroll" id="diagram" style="margin-top:16px"></div>
+  </section>
+  <section class="scroll-section"><h2>Find signals by code</h2>
+   <div class="row">
+    <label>Signal code contains<input id="q" placeholder="e.g. J031 or MR or PWR_ON"></label>
+    <label class="check"><input type="checkbox" id="thisunit"> Selected unit only</label>
+    <button id="searchgo">Search</button><span id="hitmsg" class="msg"></span>
+   </div>
+   <div class="scroll"><table><thead><tr><th>Signal code</th><th>Unit</th><th>Equipment</th><th>I/O number</th><th>Description</th></tr></thead><tbody id="hits"></tbody></table></div>
+  </section>
+  <section class="scroll-section"><h2>All signals in the selected unit</h2>
+   <div class="scroll"><table><thead><tr><th>I/O number</th><th>Panel</th><th>Signal code</th><th>Equipment</th><th>Tag in equipment</th><th>Type</th><th>JBs</th></tr></thead><tbody id="rows"></tbody></table></div>
+   <p class="msg" id="empty"></p>
+  </section>
+ </div>
+</main><script src="auth.js"></script><script src="viewer.js"></script></body></html>
